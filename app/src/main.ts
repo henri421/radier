@@ -41,6 +41,7 @@ import {
   type Saisie,
 } from './form';
 import { carteRadier, type OptionsCarte, type VueCarte } from './dessin';
+import { classeurDuCalcul, fichierExcel, TYPE_XLSX } from './excel';
 import { STYLES_TRACE } from './export';
 import { noteDuCalcul } from './note';
 import { textes } from './textes';
@@ -306,6 +307,10 @@ document.addEventListener('click', (evenement) => {
     else ouvrirOuTelecharger('radier-note.html', noteDeCalculHtml(note, STYLES_TRACE));
   } else if (action === 'exporter-carte') {
     telecharger('radier-carte.svg', svgAutonome(carteRadier(e.calcul, e.resultat, options()), STYLES_TRACE), 'image/svg+xml;charset=utf-8');
+  } else if (action === 'exporter-excel') {
+    const classeur = classeurDuCalcul(e.calcul, e.resultat, { ...cartouche(), titre: document.querySelector('header h1')?.textContent ?? 'radier' });
+    const f = fichierExcel(classeur, e.calcul.donnees.norme.generation);
+    telecharger(f.nom, f.octets, TYPE_XLSX);
   } else if (action === 'exporter-resultats') {
     const en = entreesParSection(e.calcul);
     const blocs = [

@@ -3,6 +3,7 @@
  */
 
 import { avertissement2eGeneration, type ElementNote, type LigneResultat, type NoteDeCalcul, type VerificationNote, nombreAffiche, tauxAffiche } from 'aedificium-ui';
+import type { Norme } from '../../src/radier';
 import type { Calcul, Resultat } from './form';
 import { carteRadier } from './dessin';
 import { phrase, textes } from './textes';
@@ -12,6 +13,11 @@ import { VERSION_OUTIL } from './version';
 const NORME_1RE = 'EN 1997-1:2004';
 const NORME_1RE_ANB = 'EN 1997-1:2004, NBN EN 1997-1 ANB:2022';
 const NORMES_2E = 'EN 1997-3:2025, EN 1990:2023';
+
+/** Norme affichee dans le cartouche de la note et du classeur. */
+export function normeDuCalcul(norme: Norme): string {
+  return norme.generation === 2 ? NORMES_2E : norme.profil === 'anb' ? NORME_1RE_ANB : NORME_1RE;
+}
 
 const bloc = (titre: string, lignes: LigneResultat[]): ElementNote => ({ type: 'bloc', bloc: { titre, lignes, note: null } });
 const f = (v: number, d: number): string => (Number.isFinite(v) ? nombreAffiche(v, d) : '—');
@@ -70,7 +76,7 @@ export function noteDuCalcul(c: Calcul, r: Resultat, cartouche: { projet: string
       projet: cartouche.projet,
       element: cartouche.element.trim() === '' ? n.element : cartouche.element,
       date: cartouche.date,
-      norme: norme.generation === 2 ? NORMES_2E : norme.profil === 'anb' ? NORME_1RE_ANB : NORME_1RE,
+      norme: normeDuCalcul(norme),
       outil: 'radier',
     },
     sections: {

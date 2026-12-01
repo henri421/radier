@@ -238,3 +238,79 @@ const REGLES: RegleDePhrase[] = [
   [/^(.+) : (\d+(?:[.,]\d+)?) % des nœuds décollés\.?$/, (_m, c, f) => `${c}: ${f} % of nodes uplifted.`],
 ];
 export const phrase = traducteur(EXACTES, REGLES);
+
+/** Libelles du classeur Excel (francais dans le noyau de `excel.ts`), traduits en anglais. */
+const EXACTES_CLASSEUR: Record<string, string> = {
+  'Géométrie': 'Geometry',
+  'Matériaux': 'Materials',
+  'Charges surfaciques': 'Surface loads',
+  'Critères admissibles': 'Allowable criteria',
+  'Longueur L_x': 'Length L_x',
+  'Longueur L_y': 'Length L_y',
+  'Épaisseur t': 'Thickness t',
+  'Maille de calcul': 'Mesh size',
+  'Contour': 'Outline',
+  'Ouvertures': 'Openings',
+  'Largeur de la bande de bord': 'Edge strip width',
+  'Facteur sur k en bord': 'Factor on k at the edge',
+  'Module du béton E': 'Concrete modulus E',
+  'Coefficient de Poisson': 'Poisson’s ratio',
+  'Module de réaction k': 'Subgrade modulus k',
+  'Charge permanente g': 'Permanent load g',
+  'Charge variable q': 'Variable load q',
+  'Poids propre de la dalle': 'Self-weight of the slab',
+  'oui': 'yes',
+  'non': 'no',
+  'Abscisse x': 'x coordinate',
+  'Ordonnée y': 'y coordinate',
+  'Côté a': 'Side a',
+  'Côté b': 'Side b',
+  'Charge permanente G': 'Permanent load G',
+  'Charge variable Q': 'Variable load Q',
+  'Point 1, abscisse': 'Point 1, abscissa',
+  'Point 1, ordonnée': 'Point 1, ordinate',
+  'Point 2, abscisse': 'Point 2, abscissa',
+  'Point 2, ordonnée': 'Point 2, ordinate',
+  'Coefficient': 'Factor',
+  'Résistance du sol q_Rd': 'Soil resistance q_Rd',
+  'Tassement admissible': 'Allowable settlement',
+  'Distorsion admissible': 'Allowable distortion',
+  'Somme des charges verticales': 'Sum of vertical loads',
+  'Pression de contact maximale': 'Maximum contact pressure',
+  'Surface décollée': 'Uplifted area',
+  'Tassement maximal de la combinaison': 'Maximum settlement of the combination',
+  'Moments retenus, ELU': 'Retained moments, ULS',
+  'Moment m*x, face inférieure': 'Moment m*x, bottom face',
+  'Moment m*y, face inférieure': 'Moment m*y, bottom face',
+  'Moment m*x, face supérieure': 'Moment m*x, top face',
+  'Moment m*y, face supérieure': 'Moment m*y, top face',
+  'Service, ELS': 'Service, SLS',
+  'Tassement maximal': 'Maximum settlement',
+  'Tassement minimal': 'Minimum settlement',
+  'Pression de contact maximale, ELS': 'Maximum contact pressure, SLS',
+  'Distorsion angulaire β': 'Angular distortion β',
+  'Tassements des poteaux (ELS)': 'Column settlements (SLS)',
+  'Distorsion angulaire': 'Angular distortion',
+};
+const REGLES_CLASSEUR: RegleDePhrase[] = [
+  [/^Coefficients, (.+)$/, (_m, c) => `Factors, ${phrase(c)}`],
+  [/^Combinaison (.+)$/, (_m, c) => `Combination ${phrase(c)}`],
+  [/^Pic au nœud, (.+)$/, (_m, c) => `Nodal peak, ${phrase(c)}`],
+  [/^Poteau (\d+)$/, 'Column $1'],
+  [/^Voile (\d+)$/, 'Wall $1'],
+  [/^Tassement du poteau (\d+)$/, 'Settlement of column $1'],
+  [/^Pression du sol · (.+)$/, (_m, c) => `Ground pressure · ${phrase(c)}`],
+];
+const traduireClasseur = traducteur(EXACTES_CLASSEUR, REGLES_CLASSEUR);
+
+/** Libelle du classeur dans la langue courante ; le reste (sources des coefficients) passe par `phrase`. */
+export function phraseClasseur(s: string): string {
+  const t = traduireClasseur(s);
+  return t === s ? phrase(s) : t;
+}
+
+/** Valeur texte du classeur : en francais, le point decimal des nombres devient une virgule. */
+export function valeurClasseur(s: string): string {
+  const t = phraseClasseur(s);
+  return langueCourante() === 'en' ? t : t.replace(/(\d)\.(\d)/g, '$1,$2');
+}
