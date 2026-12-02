@@ -47,6 +47,8 @@ import { noteDuCalcul } from './note';
 import { textes } from './textes';
 import { blocsResultat, entreesParSection, messageDErreur, poteauxHtml, verdictsHtml, voilesHtml, voletsHtml } from './vue';
 import './style.css';
+import { brancherAides } from 'aedificium-ui';
+import { aide } from './aides';
 
 definirLangue(langueDuDocument(document));
 
@@ -60,6 +62,10 @@ function exige<T extends Element>(selecteur: string): T {
 }
 
 const formulaire = exige<HTMLFormElement>('#formulaire');
+
+// Infobulles d'aide des champs (aedificium-ui) : survol du libelle, focus au clavier, toucher.
+// Delegation sur la racine : les listes regenerees gardent leur aide.
+brancherAides(formulaire, aide);
 const zones = {
   erreur: exige<HTMLElement>('[data-role="erreur"]'),
   poteaux: exige<HTMLElement>('[data-role="poteaux"]'),

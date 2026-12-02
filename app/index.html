@@ -41,34 +41,34 @@
 
           <fieldset>
             <legend>Radier</legend>
-            <label class="ligne"><span>L<sub>x</sub> (m)</span><input type="text" inputmode="decimal" data-champ="Lx" /></label>
-            <label class="ligne"><span>L<sub>y</sub> (m)</span><input type="text" inputmode="decimal" data-champ="Ly" /></label>
-            <label class="ligne large"><span>Contour (m)</span><input type="text" data-champ="contour" placeholder="rectangle Lx × Ly" /></label>
-            <label class="ligne large"><span>Ouvertures (m)</span><input type="text" data-champ="ouvertures" /></label>
+            <label class="ligne"><span data-aide="Lx">L<sub>x</sub> (m)</span><input type="text" inputmode="decimal" data-champ="Lx" /></label>
+            <label class="ligne"><span data-aide="Ly">L<sub>y</sub> (m)</span><input type="text" inputmode="decimal" data-champ="Ly" /></label>
+            <label class="ligne large"><span data-aide="contour">Contour (m)</span><input type="text" data-champ="contour" placeholder="rectangle Lx × Ly" /></label>
+            <label class="ligne large"><span data-aide="ouvertures">Ouvertures (m)</span><input type="text" data-champ="ouvertures" /></label>
             <p class="source">Contour : points « x ; y » séparés par « / », dans le rectangle L<sub>x</sub> × L<sub>y</sub> ; vide : le rectangle entier. Ouvertures séparées par « / » : « x<sub>1</sub> ; y<sub>1</sub> ; x<sub>2</sub> ; y<sub>2</sub> » pour un rectangle, ou une liste de points. Une maille compte si son centre est sur le radier.</p>
-            <label class="ligne"><span>Épaisseur t (m)</span><input type="text" inputmode="decimal" data-champ="t" /></label>
-            <label class="ligne"><span>E du béton (GPa)</span><input type="text" inputmode="decimal" data-champ="E" /></label>
-            <label class="ligne"><span>ν du béton</span><input type="text" inputmode="decimal" data-champ="nu" /></label>
-            <label class="coche"><input type="checkbox" data-champ="poidsPropre" /> Poids propre compté (25 kN/m³)</label>
-            <label class="ligne"><span>Maillage h (m)</span><input type="text" inputmode="decimal" data-champ="maillage" /></label>
+            <label class="ligne"><span data-aide="t">Épaisseur t (m)</span><input type="text" inputmode="decimal" data-champ="t" /></label>
+            <label class="ligne"><span data-aide="E">E du béton (GPa)</span><input type="text" inputmode="decimal" data-champ="E" /></label>
+            <label class="ligne"><span data-aide="nu">ν du béton</span><input type="text" inputmode="decimal" data-champ="nu" /></label>
+            <label class="coche"><input type="checkbox" data-champ="poidsPropre" /> <span data-aide="poidsPropre">Poids propre compté (25 kN/m³)</span></label>
+            <label class="ligne"><span data-aide="maillage">Maillage h (m)</span><input type="text" inputmode="decimal" data-champ="maillage" /></label>
             <p class="source">Éléments de plaque mince rectangulaires (ACM, 12 degrés de liberté). Un maillage de l’ordre de la taille des poteaux suffit ; 20 000 nœuds au plus.</p>
           </fieldset>
 
           <fieldset>
             <legend>Sol</legend>
-            <label class="ligne"><span>k (kN/m³)</span><input type="text" inputmode="decimal" data-champ="k" /></label>
+            <label class="ligne"><span data-aide="k">k (kN/m³)</span><input type="text" inputmode="decimal" data-champ="k" /></label>
             <p class="sous-titre-champ">Aide au choix de k</p>
-            <label class="ligne"><span>E′ du sol (MPa)</span><input type="text" inputmode="decimal" data-champ="Esol" /></label>
-            <label class="ligne"><span>ν du sol</span><input type="text" inputmode="decimal" data-champ="nuSol" /></label>
+            <label class="ligne"><span data-aide="Esol">E′ du sol (MPa)</span><input type="text" inputmode="decimal" data-champ="Esol" /></label>
+            <label class="ligne"><span data-aide="nuSol">ν du sol</span><input type="text" inputmode="decimal" data-champ="nuSol" /></label>
             <p class="source" data-role="aide-k"></p>
             <div class="boutons"><button type="button" data-action="proposer-k">Reprendre k (B.16)</button></div>
-            <label class="coche"><input type="checkbox" data-champ="bord" /> Bande de bord plus raide</label>
+            <label class="coche"><input type="checkbox" data-champ="bord" /> <span data-aide="bord">Bande de bord plus raide</span></label>
             <div data-si-bord>
-              <label class="ligne"><span>Largeur de la bande (m)</span><input type="text" inputmode="decimal" data-champ="bordLargeur" /></label>
-              <label class="ligne"><span>Facteur sur k</span><input type="text" inputmode="decimal" data-champ="bordFacteur" /></label>
+              <label class="ligne"><span data-aide="bordLargeur">Largeur de la bande (m)</span><input type="text" inputmode="decimal" data-champ="bordLargeur" /></label>
+              <label class="ligne"><span data-aide="bordFacteur">Facteur sur k</span><input type="text" inputmode="decimal" data-champ="bordFacteur" /></label>
             </div>
             <p class="source">5.5.6, note 3 : des ressorts uniformes sous-estiment les effets de bord. Largeur et facteur sont saisis, la norme ne donne pas de valeur.</p>
-            <label class="coche"><input type="checkbox" data-champ="decollement" /> Décollement (ressorts sans traction)</label>
+            <label class="coche"><input type="checkbox" data-champ="decollement" /> <span data-aide="decollement">Décollement (ressorts sans traction)</span></label>
           </fieldset>
 
           <fieldset>
@@ -77,8 +77,8 @@
             <div data-role="poteaux"></div>
             <div class="boutons"><button type="button" data-action="ajouter-poteau">+ poteau</button></div>
             <div class="grille">
-              <label class="ligne"><span>Grille : x (m)</span><input type="text" data-role="grille-x" value="1 ; 6 ; 11" /></label>
-              <label class="ligne"><span>Grille : y (m)</span><input type="text" data-role="grille-y" value="1 ; 6,5 ; 11,5 ; 17" /></label>
+              <label class="ligne"><span data-aide="grille-x">Grille : x (m)</span><input type="text" data-role="grille-x" value="1 ; 6 ; 11" /></label>
+              <label class="ligne"><span data-aide="grille-y">Grille : y (m)</span><input type="text" data-role="grille-y" value="1 ; 6,5 ; 11,5 ; 17" /></label>
               <div class="boutons"><button type="button" data-action="grille-poteaux">Poteaux sur la grille</button><button type="button" data-action="grille-voiles">Voiles sur la grille</button></div>
             </div>
             <p class="sous-titre-champ">Voiles : de (x₁ ; y₁) à (x₂ ; y₂) en m, charges g et q (kN/m)</p>
@@ -91,10 +91,10 @@
 
           <fieldset>
             <legend>Vérifications</legend>
-            <label class="ligne"><span>q<sub>Rd</sub> du sol (kPa)</span><input type="text" inputmode="decimal" data-champ="qRd" /></label>
+            <label class="ligne"><span data-aide="qRd">q<sub>Rd</sub> du sol (kPa)</span><input type="text" inputmode="decimal" data-champ="qRd" /></label>
             <p class="source">Portance de calcul, par exemple de l’outil Fondations superficielles. Vide : pas de vérification.</p>
-            <label class="ligne"><span>Tassement admissible (mm)</span><input type="text" inputmode="decimal" data-champ="wAdm" /></label>
-            <label class="ligne"><span>Distorsion admissible β</span><input type="text" data-champ="betaAdm" /></label>
+            <label class="ligne"><span data-aide="wAdm">Tassement admissible (mm)</span><input type="text" inputmode="decimal" data-champ="wAdm" /></label>
+            <label class="ligne"><span data-aide="betaAdm">Distorsion admissible β</span><input type="text" data-champ="betaAdm" /></label>
             <p class="source">1/500 : valeur courante de l’EN 1997-1:2004, annexe H, à confirmer pour l’ouvrage.</p>
           </fieldset>
 
@@ -107,7 +107,7 @@
             <p class="avertissement" data-role="bandeau-2e-gen" hidden></p>
             <div data-groupe="1re">
               <label class="ligne">
-                <span>Profil normatif</span>
+                <span data-aide="profilNormatif">Profil normatif</span>
                 <select data-champ="profilNormatif">
                   <option value="recommande">Recommandé</option>
                   <option value="anb2022">ANB 2022</option>
@@ -115,7 +115,7 @@
               </label>
               <div data-si-profil="recommande">
                 <label class="ligne">
-                  <span>Approche</span>
+                  <span data-aide="approche1">Approche</span>
                   <select data-champ="approche1">
                     <option value="DA1">DA1</option>
                     <option value="DA2">DA2</option>
@@ -125,7 +125,7 @@
               </div>
               <div data-si-profil="anb2022">
                 <label class="ligne">
-                  <span>Risque</span>
+                  <span data-aide="risque">Risque</span>
                   <select data-champ="risque">
                     <option value="faible">Faible</option>
                     <option value="normal">Normal</option>
@@ -136,7 +136,7 @@
             </div>
             <div data-groupe="2e">
               <label class="ligne">
-                <span>Classe de conséquences</span>
+                <span data-aide="consequences">Classe de conséquences</span>
                 <select data-champ="consequences">
                   <option value="CC1">CC1</option>
                   <option value="CC2">CC2</option>
