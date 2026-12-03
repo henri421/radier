@@ -38,6 +38,21 @@ const AIDES: Record<string, [string, string]> = {
   approche1: ['Approche de calcul de l’EN 1997-1:2004 : DA1 (deux combinaisons), DA2 (actions et résistances), DA3 (actions et matériaux).', 'Design approach of EN 1997-1:2004: DA1 (two combinations), DA2 (actions and resistances), DA3 (actions and materials).'],
   risque: ['Niveau de risque de l’ouvrage, qui module les coefficients avec l’annexe belge.', 'Risk level of the structure, which adjusts the factors with the Belgian annex.'],
   consequences: ['Classe de conséquences de l’ouvrage (2<sup>e</sup> génération) : CC3 pour une rupture aux conséquences graves.', 'Consequence class of the structure (2nd generation): CC3 for a failure with severe consequences.'],
+  // --- Listes generees : poteaux et voiles ---
+  'poteau/N': ['Numéro du poteau, pour le repérer dans les résultats (P1, P2…).', 'Column number, to find it in the results (P1, P2…).'],
+  'poteau/x': ['Abscisse du centre du poteau, en m.', 'Abscissa of the column centre, in m.'],
+  'poteau/y': ['Ordonnée du centre du poteau, en m.', 'Ordinate of the column centre, in m.'],
+  'poteau/a': ['Dimension de la section du poteau selon x, en m. Avec la dimension b, elle fixe la zone où les moments sont moyennés sous le poteau : (a + 2t) × (b + 2t).', 'Section dimension of the column along x, in m. With dimension b, it sets the zone over which moments are averaged under the column: (a + 2t) × (b + 2t).'],
+  'poteau/b': ['Dimension de la section du poteau selon y, en m.', 'Section dimension of the column along y, in m.'],
+  'poteau/G': ['Charge permanente du poteau, en kN, répartie sur sa section.', 'Permanent load of the column, in kN, spread over its section.'],
+  'poteau/Q': ['Charge variable du poteau, en kN, répartie sur sa section.', 'Variable load of the column, in kN, spread over its section.'],
+  'voile/N': ['Numéro du voile, pour le repérer dans les résultats.', 'Wall number, to find it in the results.'],
+  'voile/x1': ['Abscisse du point de départ du voile, en m.', 'Abscissa of the wall start point, in m.'],
+  'voile/y1': ['Ordonnée du point de départ du voile, en m.', 'Ordinate of the wall start point, in m.'],
+  'voile/x2': ['Abscisse du point d’arrivée du voile, en m. Le voile relie (x<sub>1</sub> ; y<sub>1</sub>) à (x<sub>2</sub> ; y<sub>2</sub>).', 'Abscissa of the wall end point, in m. The wall joins (x<sub>1</sub>; y<sub>1</sub>) to (x<sub>2</sub>; y<sub>2</sub>).'],
+  'voile/y2': ['Ordonnée du point d’arrivée du voile, en m.', 'Ordinate of the wall end point, in m.'],
+  'voile/g': ['Charge permanente du voile, en kN/m, le long de sa longueur.', 'Permanent load on the wall, in kN/m, along its length.'],
+  'voile/q': ['Charge variable du voile, en kN/m, le long de sa longueur.', 'Variable load on the wall, in kN/m, along its length.'],
 };
 
 /** Texte de l'aide d'une cle, dans la langue courante ; `undefined` si la cle n'a pas d'aide. */
@@ -48,3 +63,6 @@ export function aide(cle: string): string | undefined {
 
 /** Toutes les cles qui ont une aide. */
 export const CLES_AIDE: readonly string[] = Object.keys(AIDES);
+
+/** Attribut `data-aide` d'une cle, a poser dans une balise generee ; vide si la cle n'a pas d'aide. */
+export const attributAide = (cle: string): string => (AIDES[cle] ? ` data-aide="${cle}"` : '');

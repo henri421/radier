@@ -3,6 +3,7 @@
 import { type BlocResultat, echapper, type LigneResultat, lireNombre, nombreAffiche, notationHtml, tauxAffiche } from 'aedificium-ui';
 import { rigiditeRelative, type Champ } from '../../src/radier';
 import type { Calcul, Resultat, Saisie } from './form';
+import { attributAide } from './aides';
 import { phrase, textes } from './textes';
 
 const aff = (v: number, d: number): string => (Number.isFinite(v) ? nombreAffiche(v, d) : textes().vue.nonCalculable);
@@ -239,7 +240,7 @@ export function poteauxHtml(s: Saisie): string {
   const lignes = s.poteaux.map((p, i) =>
     `<tr><td>${i + 1}</td>${cles.map((k) => `<td>${entree(`data-poteau="${i}" data-sous="${k}"`, p[k], `${e.poteau(i + 1)} ${k}`)}</td>`).join('')}` +
     `<td><button type="button" data-action="retirer-poteau" data-poteau="${i}" aria-label="${echapper(e.poteau(i + 1))}">−</button></td></tr>`).join('');
-  return `<div class="defile"><table class="saisie"><thead><tr><th>n°</th><th>x</th><th>y</th><th>a</th><th>b</th><th>G</th><th>Q</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+  return `<div class="defile"><table class="saisie"><thead><tr><th${attributAide('poteau/N')}>n°</th><th${attributAide('poteau/x')}>x</th><th${attributAide('poteau/y')}>y</th><th${attributAide('poteau/a')}>a</th><th${attributAide('poteau/b')}>b</th><th${attributAide('poteau/G')}>G</th><th${attributAide('poteau/Q')}>Q</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
 }
 
 export function voilesHtml(s: Saisie): string {
@@ -249,7 +250,7 @@ export function voilesHtml(s: Saisie): string {
   const lignes = s.voiles.map((w, i) =>
     `<tr><td>${i + 1}</td>${cles.map((k) => `<td>${entree(`data-voile="${i}" data-sous="${k}"`, w[k], `${e.voile(i + 1)} ${k}`)}</td>`).join('')}` +
     `<td><button type="button" data-action="retirer-voile" data-voile="${i}" aria-label="${echapper(e.voile(i + 1))}">−</button></td></tr>`).join('');
-  return `<div class="defile"><table class="saisie"><thead><tr><th>n°</th><th>x₁</th><th>y₁</th><th>x₂</th><th>y₂</th><th>g</th><th>q</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+  return `<div class="defile"><table class="saisie"><thead><tr><th${attributAide('voile/N')}>n°</th><th${attributAide('voile/x1')}>x₁</th><th${attributAide('voile/y1')}>y₁</th><th${attributAide('voile/x2')}>x₂</th><th${attributAide('voile/y2')}>y₂</th><th${attributAide('voile/g')}>g</th><th${attributAide('voile/q')}>q</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
 }
 
 export const messageDErreur = (e: unknown): string => phrase(e instanceof Error ? e.message : String(e));
