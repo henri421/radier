@@ -11,3 +11,7 @@ docs/superpowers/
 # Construction : produite et publiee par la CI, jamais suivie
 docs/*
 !docs/validation/
+
+# Plans et passations : locaux, jamais suivis (CLAUDE.md)
+PLAN*.md
+HANDOFF*.md
